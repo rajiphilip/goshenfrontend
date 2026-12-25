@@ -161,6 +161,18 @@ export interface Slider {
   sort_order: number
 }
 
+export interface GalleryItem {
+  id: number
+  title: string
+  description: string | null
+  category: string | null
+  type: 'image' | 'video' | string
+  url: string | null
+  poster: string | null
+  alt_text: string | null
+  sort_order: number
+}
+
 export interface PageSection {
   key: string
   label: string | null

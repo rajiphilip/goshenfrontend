@@ -3,6 +3,7 @@ import type {
   Division,
   EnquiryPayload,
   Faq,
+  GalleryItem,
   PageResponse,
   Paginated,
   Post,
@@ -99,6 +100,8 @@ export const api = {
   faqs: (params?: Query) => request<{ data: Faq[] }>(`/faqs${buildQuery(params)}`),
 
   sliders: () => request<{ data: Slider[] }>('/sliders'),
+
+  gallery: (params?: Query) => request<{ data: GalleryItem[] }>(`/gallery${buildQuery(params)}`),
 
   enquire: (payload: EnquiryPayload) =>
     request<{ message: string; reference: string }>('/enquiries', {

@@ -7,6 +7,7 @@ import { DivisionsPage } from '@/pages/DivisionsPage'
 import { DivisionPage } from '@/pages/DivisionPage'
 import { ProjectsPage } from '@/pages/ProjectsPage'
 import { ProjectPage } from '@/pages/ProjectPage'
+import { GalleryPage } from '@/pages/GalleryPage'
 import { InvestmentPage } from '@/pages/InvestmentPage'
 import { NewsPage } from '@/pages/NewsPage'
 import { PostPage } from '@/pages/PostPage'
@@ -25,6 +26,7 @@ function App() {
           <Route path="divisions/:slug" element={<DivisionPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:slug" element={<ProjectPage />} />
+          <Route path="gallery" element={<GalleryPage />} />
           <Route path="investment" element={<InvestmentPage />} />
           <Route path="news" element={<NewsPage />} />
           <Route path="news/:slug" element={<PostPage />} />

@@ -74,6 +74,7 @@ export function Footer() {
               ['About us', '/about'],
               ['Business divisions', '/divisions'],
               ['Projects & portfolio', '/projects'],
+              ['Gallery', '/gallery'],
               ['Investment & partnerships', '/investment'],
               ['News & updates', '/news'],
               ['Contact us', '/contact'],
