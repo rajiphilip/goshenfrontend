@@ -28,7 +28,9 @@ export function LegalPage({ policy }: { policy: Policy }) {
 
   useSeo({
     title: `${meta.title} | Goshen-Zion Global Ltd`,
-    description: `${meta.title} for the Goshen-Zion Global Ltd website.`,
+    description: `${meta.title} for the Goshen-Zion Global Ltd website, a Nigerian business based in Egbeda, Lagos State.`,
+    image: site?.seo.og_image,
+    imageAlt: `${meta.title} — Goshen-Zion Global Ltd`,
   })
 
   if (loading) return <PageLoader fullScreen />

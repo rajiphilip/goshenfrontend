@@ -23,10 +23,13 @@ export function InvestmentPage() {
   const disclaimer = sections.disclaimer
 
   useSeo({
-    title: 'Investment Opportunities & Partnerships | Goshen-Zion Global Ltd',
+    title: 'Investment & Business Partnerships in Nigeria | Goshen-Zion Global Ltd',
     description:
-      'Explore investment and partnership opportunities with Goshen-Zion Global Ltd across event technology, agriculture, hospitality and real estate.',
-    image: hero?.image,
+      'Explore investment and partnership opportunities with Goshen-Zion Global Ltd in Lagos and Nigeria across event technology, agriculture, hospitality and real estate development.',
+    image: hero?.image ?? site?.seo.og_image,
+    imageAlt: 'Investment and business partnership opportunities in Lagos and Nigeria',
+    keywords:
+      'investment opportunities Nigeria, business partnerships Lagos, agriculture investment Nigeria, hospitality investment Lagos, real estate partnership Nigeria, Goshen-Zion Global investment',
   })
 
   if (loading) return <PageLoader fullScreen />

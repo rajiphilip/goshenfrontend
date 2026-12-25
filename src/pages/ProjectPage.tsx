@@ -14,7 +14,7 @@ import { api } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
 import { useSite } from '@/context/SiteContext'
 import { useSeo } from '@/lib/seo'
-import { formatDate } from '@/lib/utils'
+import { formatDate, stripHtml } from '@/lib/utils'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
 import { StatusBadge } from '@/components/StatusBadge'
@@ -40,9 +40,27 @@ export function ProjectPage() {
   const project = data?.data
 
   useSeo({
-    title: project ? `${project.title} | Goshen-Zion Global Ltd` : 'Project',
-    description: (project?.description?.replace(/<[^>]*>/g, '') ?? '').slice(0, 155),
-    image: project?.cover_image,
+    title: project
+      ? `${project.title}${project.location ? ` — ${project.location}` : ''}`
+      : 'Project',
+    description:
+      stripHtml(project?.description).slice(0, 155) ||
+      'Project and capability record from Goshen-Zion Global Ltd in Lagos, Nigeria.',
+    image: project?.cover_image ?? site?.seo.og_image,
+    imageAlt: project
+      ? `${project.title} — Goshen-Zion Global Ltd`
+      : 'Project — Goshen-Zion Global Ltd',
+    keywords: project
+      ? [
+          project.title,
+          project.category_label || project.category || '',
+          project.division?.name || '',
+          project.location || 'Lagos, Nigeria',
+          'Goshen-Zion Global Ltd',
+        ]
+          .filter(Boolean)
+          .join(', ')
+      : undefined,
   })
 
   if (loading) return <PageLoader fullScreen />

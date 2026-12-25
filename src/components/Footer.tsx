@@ -43,6 +43,10 @@ export function Footer() {
               'A diversified Nigerian business enterprise committed to quality, innovation and sustainable growth.'}
           </p>
 
+          <p className="mt-4 max-w-xs text-[11.5px] leading-relaxed text-white/35">
+            LED screen rental in Lagos and across Nigeria — proudly based in Egbeda, Lagos State.
+          </p>
+
           {brand.operational_note && (
             <p className="mt-5 inline-flex rounded-full border border-gold-400/25 bg-gold-400/5 px-3.5 py-1.5 text-[10.5px] font-medium leading-snug text-gold-200/90">
               {brand.operational_note}
@@ -209,12 +213,6 @@ export function Footer() {
             <Link to="/cookies" className="transition hover:text-gold-300">
               Cookie Policy
             </Link>
-            <a
-              href={`${import.meta.env.VITE_ADMIN_URL ?? 'http://localhost:8000/admin'}`}
-              className="text-white/20 transition hover:text-gold-300"
-            >
-              Staff Login
-            </a>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

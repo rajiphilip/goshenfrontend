@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -12,7 +13,7 @@ import { api } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
 import { usePageData } from '@/lib/usePage'
 import { useSite } from '@/context/SiteContext'
-import { useSeo } from '@/lib/seo'
+import { useSeo, JsonLd, faqSchema } from '@/lib/seo'
 import { mailHref, mapsHref, telHref } from '@/lib/utils'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -40,11 +41,18 @@ export function ContactPage() {
   const hero = sections.hero
   const intro = sections.contact_intro
 
+  const faqJsonLd = useMemo(
+    () => (faqsResponse?.data?.length ? faqSchema(faqsResponse.data) : null),
+    [faqsResponse],
+  )
+
   useSeo({
-    title: 'Contact Us | Goshen-Zion Global Ltd',
-    description:
-      'Contact Goshen-Zion Global Ltd for LED screen rental, business partnerships, investment opportunities and general enquiries. Based in Lagos, Nigeria.',
-    image: hero?.image,
+    title: 'Contact Us | LED Screen Rental in Lagos, Nigeria | Goshen-Zion Global Ltd',
+    description: `Contact Goshen-Zion Global Ltd in Egbeda, Lagos for LED screen rental quotes, business partnerships and general enquiries. Call ${site?.contact.phone || '+234 701 360 3544'} or email our team.`,
+    image: hero?.image ?? site?.seo.og_image,
+    imageAlt: 'Contact Goshen-Zion Global Ltd — LED screen rental in Lagos, Nigeria',
+    keywords:
+      'contact Goshen-Zion Global Ltd, LED screen rental Lagos contact, LED display rental Nigeria quote, Goshen-Zion Global address Egbeda Lagos, event screens Lagos enquiry',
   })
 
   if (loading || siteLoading) return <PageLoader fullScreen />
@@ -57,6 +65,8 @@ export function ContactPage() {
 
   return (
     <>
+      {faqJsonLd && <JsonLd id="contact-faq-jsonld" data={faqJsonLd} />}
+
       <PageHero
         eyebrow={hero?.eyebrow || 'Contact Us'}
         title={hero?.heading || "Let's Build Business Opportunities Together."}

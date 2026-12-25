@@ -27,10 +27,13 @@ export function NewsPage() {
   )
 
   useSeo({
-    title: 'News & Updates | Goshen-Zion Global Ltd',
+    title: 'News & Business Updates | Goshen-Zion Global Ltd, Lagos Nigeria',
     description:
-      'Company developments, business announcements and industry insight from Goshen-Zion Global Ltd.',
+      'Read the latest company news, LED event technology insight, investment updates and business announcements from Goshen-Zion Global Ltd in Lagos, Nigeria.',
     image: hero?.image,
+    imageAlt: 'News and business updates from Goshen-Zion Global Ltd in Lagos, Nigeria',
+    keywords:
+      'Goshen-Zion Global news, LED screen rental Lagos news, Nigeria business updates, event technology Nigeria, Lagos business announcements',
   })
 
   function setCategory(next: string) {

@@ -1,9 +1,10 @@
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, Check, Mail, MessageCircle, Phone } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
 import { useSite } from '@/context/SiteContext'
-import { useSeo } from '@/lib/seo'
+import { useSeo, JsonLd, faqSchema, serviceSchema } from '@/lib/seo'
 import { Reveal } from '@/components/Reveal'
 import { PageHero } from '@/components/PageHero'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -35,10 +36,40 @@ export function DivisionPage() {
 
   const division = data?.data
 
+  const faqJsonLd = useMemo(
+    () => (division?.faqs?.length ? faqSchema(division.faqs) : null),
+    [division],
+  )
+
+  const serviceJsonLd = useMemo(
+    () =>
+      division?.is_established
+        ? serviceSchema({
+            name: division.name,
+            description: division.meta_description ?? division.summary ?? division.description,
+            path: `/divisions/${division.slug}`,
+          })
+        : null,
+    [division],
+  )
+
   useSeo({
     title: division?.meta_title ?? division?.name ?? 'Business Division',
     description: division?.meta_description ?? division?.summary,
-    image: division?.cover_image,
+    image: division?.cover_image ?? site?.seo.og_image,
+    imageAlt: division
+      ? `${division.name} — Goshen-Zion Global Ltd, Lagos, Nigeria`
+      : undefined,
+    keywords: division
+      ? [
+          division.name,
+          `${division.name} Lagos`,
+          `${division.name} Nigeria`,
+          'Lagos',
+          'Nigeria',
+          ...division.services.slice(0, 4),
+        ].join(', ')
+      : undefined,
   })
 
   if (loading) return <PageLoader fullScreen />
@@ -51,6 +82,9 @@ export function DivisionPage() {
 
   return (
     <>
+      {serviceJsonLd && <JsonLd id="division-service-jsonld" data={serviceJsonLd} />}
+      {faqJsonLd && <JsonLd id="division-faq-jsonld" data={faqJsonLd} />}
+
       <PageHero
         eyebrow={division.status_label}
         title={division.name}

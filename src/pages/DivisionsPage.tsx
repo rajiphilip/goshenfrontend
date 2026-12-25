@@ -23,10 +23,13 @@ export function DivisionsPage() {
   const plannedSection = sections.planned
 
   useSeo({
-    title: 'Business Divisions | Goshen-Zion Global Ltd',
+    title: 'Business Divisions in Lagos, Nigeria | Goshen-Zion Global Ltd',
     description:
-      'Four business divisions: LED screen rental and event technology, agriculture and agro-processing, hospitality and event services, and real estate investments.',
-    image: hero?.image,
+      'Explore Goshen-Zion Global Ltd divisions in Lagos, Nigeria: LED screen rental and event technology, agriculture and agro-processing, hospitality and event services, and real estate investments.',
+    image: hero?.image ?? site?.seo.og_image,
+    imageAlt: 'Business divisions of Goshen-Zion Global Ltd in Lagos, Nigeria',
+    keywords:
+      'Goshen-Zion Global divisions, LED screen rental Lagos, agriculture investment Nigeria, hospitality investment Lagos, real estate investment Nigeria, diversified business Lagos',
   })
 
   if (loading) return <PageLoader fullScreen />

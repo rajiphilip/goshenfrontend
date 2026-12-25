@@ -86,10 +86,13 @@ export function GalleryPage() {
   }, [activeId, activeIndex, items])
 
   useSeo({
-    title: 'Gallery | Goshen-Zion Global Ltd',
+    title: 'LED Screen Rental Gallery in Lagos, Nigeria | Goshen-Zion Global Ltd',
     description:
-      'Explore photos and videos of Goshen-Zion Global Ltd LED screens, live events and behind-the-scenes event technology work.',
+      'Browse photos and videos of LED screens and live event setups by Goshen-Zion Global Ltd in Lagos, Nigeria — churches, conferences, weddings, concerts and technical demonstrations.',
     image: hero?.image,
+    imageAlt: 'LED screen rental gallery — live events in Lagos, Nigeria by Goshen-Zion Global Ltd',
+    keywords:
+      'LED screen rental gallery Lagos, LED display photos Nigeria, event screens Lagos, church LED screens Nigeria, Goshen-Zion Global gallery',
   })
 
   if (loading) return <PageLoader fullScreen />

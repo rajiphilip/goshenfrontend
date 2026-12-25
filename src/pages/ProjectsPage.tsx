@@ -34,10 +34,13 @@ export function ProjectsPage() {
   const statusFilter = searchParams.get('status') ?? ''
 
   useSeo({
-    title: 'Projects & Portfolio | Goshen-Zion Global Ltd',
+    title: 'Projects & LED Screen Portfolio in Lagos, Nigeria | Goshen-Zion Global Ltd',
     description:
-      'Explore the capabilities, equipment and development pipeline of Goshen-Zion Global Ltd. Completed work and proposed projects are clearly labelled.',
-    image: hero?.image,
+      'Explore the LED screen capabilities, equipment, completed work and development pipeline of Goshen-Zion Global Ltd in Lagos and Nigeria. Completed and proposed projects are clearly labelled.',
+    image: hero?.image ?? site?.seo.og_image,
+    imageAlt: 'Projects and LED screen portfolio of Goshen-Zion Global Ltd in Lagos, Nigeria',
+    keywords:
+      'LED screen rental projects Lagos, event display portfolio Nigeria, Goshen-Zion Global projects, LED display installation Lagos, event technology portfolio Nigeria',
   })
 
   const allProjects = response?.data ?? []

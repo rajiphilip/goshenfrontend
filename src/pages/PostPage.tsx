@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -12,8 +12,8 @@ import {
 } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
-import { useSeo } from '@/lib/seo'
-import { formatDate, readingTime } from '@/lib/utils'
+import { useSeo, JsonLd, articleSchema } from '@/lib/seo'
+import { formatDate, readingTime, stripHtml } from '@/lib/utils'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
 import { SmartImage } from '@/components/MediaImage'
@@ -33,11 +33,35 @@ export function PostPage() {
 
   const post = data?.data
 
+  const articleJsonLd = useMemo(
+    () =>
+      post
+        ? articleSchema({
+            title: post.title,
+            description: post.excerpt ?? stripHtml(post.body),
+            image: post.cover_image,
+            url: `/news/${post.slug}`,
+            datePublished: post.published_at,
+            author: post.author?.name,
+          })
+        : null,
+    [post],
+  )
+
   useSeo({
-    title: post ? `${post.title} | Goshen-Zion Global Ltd` : 'News Article',
-    description: post?.excerpt,
+    title: post?.title ?? 'News Article',
+    description: post?.excerpt || stripHtml(post?.body).slice(0, 155),
     image: post?.cover_image,
+    imageAlt: post ? `${post.title} — Goshen-Zion Global Ltd` : undefined,
+    keywords: post
+      ? [...post.tags, post.category?.name || '', 'Nigeria business news', 'Lagos']
+          .filter(Boolean)
+          .join(', ')
+      : undefined,
     type: 'article',
+    publishedTime: post?.published_at,
+    modifiedTime: post?.published_at,
+    author: post?.author?.name,
   })
 
   if (loading) return <PageLoader fullScreen />
@@ -50,10 +74,12 @@ export function PostPage() {
 
   return (
     <>
+      {articleJsonLd && <JsonLd id="article-jsonld" data={articleJsonLd} />}
+
       <PageHero
         eyebrow={post.category?.name || 'News & Updates'}
         title={post.title}
-        crumbs={[{ label: 'News', to: '/news' }, { label: post.category?.name || 'Article' }]}
+        crumbs={[{ label: 'News', to: '/news' }, { label: post.title }]}
         size="compact"
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[12px] text-white/55">

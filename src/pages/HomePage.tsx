@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -7,15 +7,18 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Mail,
   MapPin,
+  Phone,
   Sparkles,
 } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useApi } from '@/lib/useApi'
 import { usePageData } from '@/lib/usePage'
 import { useSite } from '@/context/SiteContext'
-import { useSeo, JsonLd } from '@/lib/seo'
-import { cn, htmlParagraphs, stripHtml } from '@/lib/utils'
+import { useSeo, JsonLd, faqSchema } from '@/lib/seo'
+import type { Faq } from '@/lib/types'
+import { cn, htmlParagraphs, mailHref, mapsHref, stripHtml, telHref } from '@/lib/utils'
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
 import { SmartImage } from '@/components/MediaImage'
@@ -24,7 +27,55 @@ import { Icon } from '@/components/Icon'
 import { StatusBadge } from '@/components/StatusBadge'
 import { DivisionCard, PostCard, ProjectCard } from '@/components/cards'
 import { CTASection } from '@/components/CTASection'
+import { FaqAccordion } from '@/components/FaqAccordion'
 import { PageLoader, ErrorState, CardsSkeleton } from '@/components/Loading'
+
+const LOCAL_FAQS: Faq[] = [
+  {
+    id: 1,
+    division_id: null,
+    question: 'Do you provide LED screen rental in Lagos?',
+    answer:
+      'Yes. Goshen-Zion Global Ltd is based in Egbeda, Lagos State, and provides professional LED screen rental for churches, weddings, conferences, concerts and corporate events across Lagos and Nigeria. Our event-ready inventory includes P3.91 indoor LED displays, modular cabinets and technical support.',
+  },
+  {
+    id: 2,
+    division_id: null,
+    question: 'Which areas of Lagos and Nigeria do you serve?',
+    answer:
+      'We serve events throughout Lagos, including Egbeda, Ikeja, Agege, Oshodi, Surulere, Yaba, Ebute Metta, Apapa, Victoria Island, Ikoyi, Lekki, Ajah, Ikorodu, Festac, Ojo, Alimosho and Ibeju-Lekki. Events in other Nigerian states are considered by arrangement, based on event scope, logistics and equipment availability.',
+  },
+  {
+    id: 3,
+    division_id: null,
+    question: 'What types of events do you support with LED screens?',
+    answer:
+      'Our LED display rental service supports church services and conventions, weddings, conferences, corporate presentations, concerts, stage productions, product launches, schools and community events. We help clients choose a screen configuration that suits the venue, audience and content.',
+  },
+  {
+    id: 4,
+    division_id: null,
+    question: 'Do you deliver, install and support the LED screens on site?',
+    answer:
+      'Yes. Delivery, installation, configuration and on-site technical support are part of our LED screen rental service. Setup time, venue access, power, rigging and support requirements are confirmed in your quotation and event plan before the event date.',
+  },
+  {
+    id: 5,
+    division_id: null,
+    question: 'How much does LED screen rental cost in Lagos?',
+    answer:
+      'The cost depends on your event date, venue, screen size, display configuration, setup duration and technical support requirements. Share your event details with our team and we will prepare a tailored quotation for your budget and production plan.',
+  },
+  {
+    id: 6,
+    division_id: null,
+    question: 'How do I request a quote for my event?',
+    answer:
+      'Call +234 701 360 3544 or +234 803 447 0952, message us on WhatsApp, or complete the enquiry form on our Contact page. Include your event date, venue, audience size, screen requirements and setup schedule so we can respond quickly with availability and pricing.',
+  },
+]
+
+const LOCAL_FAQ_SCHEMA = faqSchema(LOCAL_FAQS)
 
 function isExternalHref(url: string) {
   return /^(https?:\/\/|\/\/|#|mailto:|tel:)/i.test(url)
@@ -92,33 +143,14 @@ export function HomePage() {
   const ledDivision = site?.divisions.find((division) => division.is_established)
 
   useSeo({
-    title: site?.seo.title ?? 'Goshen-Zion Global Ltd — LED Screen Rental & Diversified Business Solutions',
-    description: site?.seo.description,
+    title: site?.seo.title ?? 'LED Screen Rental in Lagos, Nigeria | Goshen-Zion Global Ltd',
+    description:
+      site?.seo.description ??
+      'Goshen-Zion Global Ltd provides professional LED screen rental and event technology in Lagos, Nigeria, with investment interests in agriculture, hospitality and real estate.',
     image: site?.seo.og_image,
+    imageAlt: 'LED screen rental in Lagos, Nigeria — Goshen-Zion Global Ltd',
     keywords: site?.seo.keywords,
   })
-
-  const jsonLd = useMemo(() => {
-    if (!site) return null
-
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: site.brand.name,
-      description: site.brand.short_description,
-      url: window.location.origin,
-      logo: site.brand.logo,
-      email: site.contact.email,
-      telephone: site.contact.phone,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: site.contact.address,
-        addressLocality: site.contact.city,
-        addressCountry: 'NG',
-      },
-      sameAs: site.social.map((link) => link.url),
-    }
-  }, [site])
 
   const [activeSlide, setActiveSlide] = useState(0)
   const [isSliderPaused, setIsSliderPaused] = useState(false)
@@ -186,7 +218,7 @@ export function HomePage() {
 
   return (
     <>
-      {jsonLd && <JsonLd data={jsonLd} />}
+      <JsonLd id="home-faq-jsonld" data={LOCAL_FAQ_SCHEMA} />
 
       {/* ---------------------------------------------------------------- Hero */}
       <section
@@ -242,6 +274,10 @@ export function HomePage() {
 
                 <h1 className="mt-6 max-w-3xl text-[40px] leading-[1.04] text-white sm:text-[54px] lg:text-[62px]">
                   {slideHeading}
+                  <span className="sr-only">
+                    {' '}
+                    — LED Screen Rental &amp; Event Technology in Lagos, Nigeria
+                  </span>
                 </h1>
 
                 {slideSubheading && (
@@ -622,6 +658,186 @@ export function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------- Local SEO: Lagos & Nigeria */}
+      <section
+        className="relative overflow-hidden bg-white py-20 lg:py-28"
+        aria-labelledby="led-rental-lagos-heading"
+      >
+        <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-gold-100/40 blur-3xl" />
+        <div className="container-page relative">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-7">
+              <span className="eyebrow">Serving Lagos &amp; Nigeria</span>
+              <h2
+                id="led-rental-lagos-heading"
+                className="mt-5 text-[30px] leading-[1.12] sm:text-[38px] lg:text-[42px]"
+              >
+                LED Screen Rental in Lagos, Nigeria
+              </h2>
+              <p className="mt-5 text-[15.5px] leading-[1.85] text-slate-600">
+                Looking for reliable LED screen rental in Lagos? Goshen-Zion Global Ltd provides
+                professional LED display rental and event technology for churches, weddings,
+                conferences, concerts and corporate events across Lagos and Nigeria. From our
+                corporate office in Egbeda, Lagos State, we supply event-ready P3.91 indoor LED
+                screens, modular cabinets and on-site technical support that help your message,
+                stage or brand stand out.
+              </p>
+              <p className="mt-4 text-[14px] leading-[1.85] text-slate-500">
+                Whether you are planning a church convention in Ikeja, a wedding reception in
+                Lekki, a corporate conference on Victoria Island or a concert in Surulere, our team
+                helps you choose the right display configuration for your venue, audience and
+                content. Events outside Lagos are considered by arrangement, based on scope,
+                logistics and equipment availability.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {[
+                  'Egbeda',
+                  'Ikeja',
+                  'Agege',
+                  'Oshodi',
+                  'Surulere',
+                  'Yaba',
+                  'Ebute Metta',
+                  'Apapa',
+                  'Victoria Island',
+                  'Ikoyi',
+                  'Lekki',
+                  'Ajah',
+                  'Ikorodu',
+                  'Festac',
+                  'Ojo',
+                  'Alimosho',
+                  'Ibeju-Lekki',
+                ].map((area) => (
+                  <span
+                    key={area}
+                    className="rounded-full border border-slate-200 bg-cream-50 px-3 py-1 text-[11px] font-medium text-navy-700"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link to="/contact?category=led_screen_rental" className="btn-gold">
+                  Request an LED Rental Quote
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to={`/divisions/${ledDivision?.slug || 'led-screen-rental'}`}
+                  className="btn-outline"
+                >
+                  Explore LED Screen Rental
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal className="lg:col-span-5" delay={120}>
+              <div className="rounded-[26px] border border-slate-200/80 bg-cream-50 p-7 shadow-[var(--shadow-card)] sm:p-8">
+                <span className="font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  Why book with us
+                </span>
+                <h3 className="mt-3 text-[22px] leading-snug text-navy-800">
+                  Event-ready displays, delivered with care.
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {[
+                    'Event-ready P3.91 indoor LED displays',
+                    'Modular LED cabinets for stages, walls and venues',
+                    'Delivery, installation and on-site technical support',
+                    'Quotations tailored to your event and budget',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[13px] text-slate-600">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gold-100 text-gold-700">
+                        <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 space-y-3 border-t border-slate-200/80 pt-6 text-[12.5px] leading-relaxed text-slate-600">
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                    <a
+                      href={mapsHref(
+                        site?.contact.address ||
+                          '3, Lateef Oluwanbe Street, Gemade Estate, Gowon, Egbeda, Lagos State, Nigeria.',
+                      )}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="transition hover:text-gold-700"
+                    >
+                      {site?.contact.address ||
+                        '3, Lateef Oluwanbe Street, Gemade Estate, Gowon, Egbeda, Lagos State, Nigeria.'}
+                    </a>
+                  </p>
+                  {site?.contact.phone && (
+                    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <Phone className="h-4 w-4 shrink-0 text-gold-600" />
+                      <a href={telHref(site.contact.phone)} className="hover:text-gold-700">
+                        {site.contact.phone}
+                      </a>
+                      {site.contact.phone_alt && (
+                        <>
+                          <span className="text-slate-300">·</span>
+                          <a href={telHref(site.contact.phone_alt)} className="hover:text-gold-700">
+                            {site.contact.phone_alt}
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  )}
+                  {site?.contact.email && (
+                    <p className="flex items-center gap-2.5">
+                      <Mail className="h-4 w-4 shrink-0 text-gold-600" />
+                      <a
+                        href={mailHref(site.contact.email)}
+                        className="break-all hover:text-gold-700"
+                      >
+                        {site.contact.email}
+                      </a>
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                  <Link to="/gallery" className="link-arrow text-[11.5px]">
+                    View our gallery
+                    <ArrowUpRight className="h-3.5 w-3.5 text-gold-600" />
+                  </Link>
+                  <Link to="/projects" className="link-arrow text-[11.5px]">
+                    See our portfolio
+                    <ArrowUpRight className="h-3.5 w-3.5 text-gold-600" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 grid gap-10 border-t border-slate-100 pt-14 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="lg:col-span-4">
+              <SectionHeading
+                eyebrow="Local Questions"
+                title="LED screen rental in Lagos: FAQs"
+                intro="Quick answers for event planners, churches, businesses and families planning a display in Lagos or elsewhere in Nigeria."
+              />
+              <Link
+                to="/contact?category=led_screen_rental"
+                className="link-arrow mt-6 text-[12px]"
+              >
+                Ask us about your event
+                <ArrowRight className="h-4 w-4 text-gold-600" />
+              </Link>
+            </Reveal>
+            <Reveal className="lg:col-span-8" delay={100}>
+              <FaqAccordion faqs={LOCAL_FAQS} />
+            </Reveal>
           </div>
         </div>
       </section>

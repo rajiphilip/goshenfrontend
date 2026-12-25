@@ -29,10 +29,13 @@ export function AboutPage() {
     founder?.subheading || 'Founder, Chairman & Chief Executive Officer (CEO), Goshen-Zion Global Ltd'
 
   useSeo({
-    title: 'About Us | Goshen-Zion Global Ltd',
+    title: 'About Goshen-Zion Global Ltd | Nigerian Business Group in Lagos',
     description:
-      'Goshen-Zion Global Ltd is a diversified Nigerian business enterprise guided by integrity, professionalism, innovation and sustainable growth.',
-    image: hero?.image,
+      'Learn about Goshen-Zion Global Ltd, a diversified Nigerian business enterprise based in Egbeda, Lagos, led by founder Victor Akinyemi and guided by integrity, professionalism and sustainable growth.',
+    image: hero?.image ?? site?.seo.og_image,
+    imageAlt: 'About Goshen-Zion Global Ltd — a diversified Nigerian business enterprise in Lagos',
+    keywords:
+      'about Goshen-Zion Global Ltd, Nigerian business company, Lagos business group, Victor Akinyemi, diversified company Nigeria, Goshen-Zion Global Lagos',
   })
 
   if (loading) return <PageLoader fullScreen />
